@@ -1,0 +1,117 @@
+package testingng;
+
+import org.testng.annotations.Test;
+
+public class Functions {
+	public class TestGroupsExample {
+
+	    
+	    @Test(groups = {"functional"})
+	    public void loginTest() {
+	        System.out.println("Login Test - Functional");
+	    }
+
+	    @Test(groups = {"functional"})
+	    public void searchTest() {
+	        System.out.println("Search Test - Functional");
+	    }
+
+	    
+	    @Test(groups = {"nonfunctional"})
+	    public void performanceTest() {
+	        System.out.println("Performance Test - Non Functional");
+	    }
+
+	    @Test(groups = {"nonfunctional"})
+	    public void securityTest() {
+	        System.out.println("Security Test - Non Functional");
+	    }
+	}
+
+}
+
+<suite name="GroupSuite">
+
+    <test name="FunctionalTests">
+
+        <groups>
+            <run>
+                <include name="functional"/>
+            </run>
+        </groups>
+
+        <classes>
+            <class name="TestGroupsExample"/>
+        </classes>
+
+    </test>
+
+</suite>
+
+Security Test - Non Functional
+PASSED: testingng.Functions$TestGroupsExample.performanceTest
+PASSED: testingng.Functions$TestGroupsExample.searchTest
+PASSED: testingng.Functions$TestGroupsExample.loginTest
+PASSED: testingng.Functions$TestGroupsExample.securityTest
+
+===============================================
+    Default test
+    Tests run: 4, Failures: 0, Skips: 0
+===============================================
+
+
+===============================================
+Default suite
+Total tests run: 4, Passes: 4, Failures: 0, Skips: 0
+===============================================
+
+
+package testingng;
+
+import org.testng.Assert;
+import org.testng.annotations.Test;
+
+
+public class Dependson {
+	
+	@Test (priority =1)
+	public void logintest() {
+		System.out.println("Login Successful");
+		Assert.assertTrue(true);
+		}
+	
+	@Test(dependsOnMethods="logintest")
+	public void addToCartTest() {
+		System.out.println("Product added To cart");
+		Assert.assertTrue(true);
+	}
+	
+	@Test(dependsOnMethods= "addToCartTest")
+	public void paymentTest() {
+		System.out.println("Payment done");
+	
+	}
+	
+
+}
+Login Successful
+Product added To cart
+Payment done
+PASSED: testingng.Dependson.paymentTest
+PASSED: testingng.Dependson.logintest
+PASSED: testingng.Dependson.addToCartTest
+
+===============================================
+    Default test
+    Tests run: 3, Failures: 0, Skips: 0
+===============================================
+
+
+===============================================
+Default suite
+Total tests run: 3, Passes: 3, Failures: 0, Skips: 0
+===============================================
+
+
+
+
